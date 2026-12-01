@@ -1,263 +1,1356 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abbas Mohamed | Engineering Portfolio Matrix</title>
-    <link href="https://fonts.googleapis.com/css2 family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <title>Abbas Mohamed | Aeronautical & Mechanical Engineering Portfolio</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Three.js for 3D Aerospace Wireframe / Orbital Simulation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Font Awesome for Crisp Engineering & UI Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#090d16',
+                        slateDark: '#0f1626',
+                        cyanTelemetry: '#06b6d4',
+                        indigoElectric: '#6366f1',
+                    }
+                }
+            }
+        }
+    </script>
+
     <style>
-        :root {
-            --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
-            --glass-card: rgba(255, 255, 255, 0.81);
-            --glass-border: rgba(255, 255, 255, 0.6);
-            --text-primary: #1e293b;
-            --text-secondary: #475569;
-            --pastel-blue: #6366f1;
-            --pastel-teal: #0d9488;
-            --pastel-purple: #8b5cf6;
-            --tag-bg: rgba(99, 102, 241, 0.06);
-            --card-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.04);
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        /* Base Telemetry Background & Precision Grid */
         body {
-            background: var(--bg-gradient);
+            background-color: #090d16;
+            color: #f8fafc;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 75%, rgba(99, 102, 241, 0.08) 0%, transparent 45%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
             background-attachment: fixed;
-            color: var(--text-primary);
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            min-height: 100vh;
-            padding-bottom: 5rem;
+            overflow-x: hidden;
         }
 
-        #portfolio-dashboard {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 4rem 2rem;
+        /* Glassmorphism Cards & Subtle Borders */
+        .telemetry-card {
+            background: rgba(15, 22, 38, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        header { text-align: center; margin-bottom: 4rem; }
-        header h1 { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: var(--text-primary); }
-        header p { color: var(--pastel-blue); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; font-size: 0.9rem; margin-top: 0.5rem; }
-
-        .dashboard-grid {
-            display: grid;
-            grid-template-columns: 350px 1fr;
-            gap: 2.5rem;
+        .telemetry-card:hover {
+            border-color: rgba(6, 182, 212, 0.4);
+            box-shadow: 0 15px 35px -10px rgba(6, 182, 212, 0.15);
+            transform: translateY(-3px);
         }
 
-        @media (max-width: 950px) { .dashboard-grid { grid-template-columns: 1fr; } }
-
-        .glass-panel {
-            background: var(--glass-card);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--glass-border);
-            padding: 2.2rem;
-            border-radius: 22px;
-            margin-bottom: 2.5rem;
-            box-shadow: var(--card-shadow);
+        /* Glowing Text & Pill Accents */
+        .text-gradient-aero {
+            background: linear-gradient(135deg, #22d3ee 0%, #818cf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        .glass-panel h2 {
-            font-size: 1.15rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--text-primary);
-            margin-bottom: 1.5rem;
-            border-bottom: 2px solid rgba(0,0,0,0.03);
-            padding-bottom: 0.5rem;
-        }
-
-        .info-node {
-            background: rgba(255,255,255,0.4);
-            padding: 0.75rem 1rem;
-            border-radius: 10px;
-            margin-bottom: 0.75rem;
-            font-size: 0.95rem;
-            color: var(--text-secondary);
-            border: 1px solid rgba(255,255,255,0.5);
-            display: block;
-            text-decoration: none;
-        }
-        
-        .tag-cloud { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-        .clean-tag {
-            background: var(--tag-bg);
-            color: var(--pastel-blue);
-            padding: 0.35rem 0.75rem;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            border: 1px solid rgba(99, 102, 241, 0.15);
-        }
-
-        .timeline-box {
-            margin-bottom: 2rem;
+        .hud-corner {
             position: relative;
-            padding-left: 1.5rem;
-            border-left: 2px solid rgba(99, 102, 241, 0.2);
         }
-        .timeline-box h4 { font-size: 1.2rem; color: var(--text-primary); font-weight: 600; }
-        .timeline-box h5 { color: var(--pastel-teal); margin-bottom: 0.5rem; font-weight: 500; font-size: 0.95rem; }
-        .timeline-box p { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; }
-        .timeline-box ul { margin-left: 1.25rem; margin-top: 0.5rem; color: var(--text-secondary); font-size: 0.95rem; }
-        .timeline-box li { margin-bottom: 0.4rem; line-height: 1.5; }
+        .hud-corner::before, .hud-corner::after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-color: rgba(6, 182, 212, 0.5);
+            border-style: solid;
+            pointer-events: none;
+        }
+        .hud-corner::before {
+            top: -1px;
+            left: -1px;
+            border-width: 2px 0 0 2px;
+            border-top-left-radius: 0.75rem;
+        }
+        .hud-corner::after {
+            bottom: -1px;
+            right: -1px;
+            border-width: 0 2px 2px 0;
+            border-bottom-right-radius: 0.75rem;
+        }
 
-        .project-card {
-            background: rgba(255, 255, 255, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            padding: 1.75rem;
-            border-radius: 14px;
-            margin-bottom: 1.5rem;
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
         }
-        .project-card h4 { color: var(--text-primary); margin-bottom: 0.6rem; font-size: 1.2rem; font-weight: 600; }
-        .project-card p { line-height: 1.6; font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 0.5rem;}
-        
-        .asset-btn {
-            display: inline-block;
-            font-size: 0.8rem;
-            color: var(--pastel-blue);
-            text-decoration: none;
-            font-weight: 600;
-            border: 1px solid rgba(99, 102, 241, 0.3);
-            padding: 0.25rem 0.6rem;
-            border-radius: 6px;
-            background: rgba(255,255,255,0.5);
-            transition: all 0.2s;
+        ::-webkit-scrollbar-track {
+            background: #090d16;
         }
-        .asset-btn:hover { background: var(--pastel-blue); color: white; }
-        
-        .loading { text-align: center; padding: 10rem; font-size: 1.2rem; color: var(--pastel-blue); font-weight: 600; }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+
+        /* Modal Backdrop Transition */
+        .modal-backdrop {
+            background: rgba(5, 8, 15, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        /* Pulse Indicator */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.85); opacity: 0.8; }
+            70% { transform: scale(1.6); opacity: 0; }
+            100% { transform: scale(1.6); opacity: 0; }
+        }
+        .status-dot::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background-color: #06b6d4;
+            animation: pulse-ring 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+        }
     </style>
 </head>
-<body>
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
 
-    <div id="loading-state" class="loading">Loading Portfolio Engineering Engine...</div>
+    <!-- Sticky Telemetry Navigation Bar -->
+    <nav class="sticky top-0 z-40 border-b border-white/10 bg-[#090d16]/85 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand / Callsign -->
+                <a href="#top" class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyan-500/20 to-indigo-500/20 border border-cyan-400/30 flex items-center justify-center text-cyan-400 group-hover:border-cyan-400 transition-colors">
+                        <i class="fa-solid fa-jet-fighter-up text-sm"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold tracking-tight text-white text-base block leading-none">ABBAS MOHAMED</span>
+                        <span class="font-mono text-[10px] text-cyan-400 tracking-widest uppercase">AERO // MECH SYS</span>
+                    </div>
+                </a>
 
-    <main id="portfolio-dashboard" style="display: none;">
-        <header>
-            <h1 id="user-name"></h1>
-            <p id="user-comms"></p>
-        </header>
-
-        <div class="dashboard-grid">
-            <div class="side-col">
-                <div class="glass-panel">
-                    <h2>Identity & Contact</h2>
-                    <div id="contact-panel"></div>
-                </div>
-                <div class="glass-panel">
-                    <h2>Technical Skills</h2>
-                    <div id="skills-panel" class="tag-cloud"></div>
-                </div>
-                <div class="glass-panel">
-                    <h2>Specialized Trainings</h2>
-                    <div id="trainings-panel" style="font-size:0.95rem; color: var(--text-secondary); line-height: 1.6;"></div>
-                </div>
-                <div class="glass-panel">
-                    <h2>Key Achievements</h2>
-                    <div id="achievements-panel" style="font-size:0.95rem; color: var(--text-secondary); line-height: 1.6;"></div>
-                </div>
-                <div class="glass-panel">
-                    <h2>NPTEL Certifications</h2>
-                    <div id="certifications-panel" style="font-size:0.95rem; color: var(--text-secondary); line-height: 1.6;"></div>
-                </div>
-            </div>
-
-            <div class="main-col">
-                <div class="glass-panel">
-                    <h2>Professional Experience</h2>
-                    <div id="experience-panel"></div>
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:flex items-center space-x-1">
+                    <a href="#overview" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyan-400 hover:bg-white/5 transition-all">Overview & Skills</a>
+                    <a href="#projects" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyan-400 hover:bg-white/5 transition-all">R&D Projects</a>
+                    <a href="#trajectory" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyan-400 hover:bg-white/5 transition-all">Trajectory</a>
+                    <a href="#credentials" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyan-400 hover:bg-white/5 transition-all">Patents & Certs</a>
                 </div>
 
-                <div class="glass-panel">
-                    <h2>Education Track</h2>
-                    <div id="education-panel"></div>
-                </div>
-
-                <div class="glass-panel">
-                    <h2>Research & Engineering Projects</h2>
-                    <div id="projects-panel"></div>
+                <!-- Action CTA + Mobile Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-mono font-semibold uppercase tracking-wider bg-cyan-500/15 text-cyan-300 border border-cyan-500/40 hover:bg-cyan-500 hover:text-slate-950 transition-all">
+                        <i class="fa-solid fa-terminal"></i> Connect
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
                 </div>
             </div>
         </div>
-    </main>
 
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-[#0b101d] px-4 pt-3 pb-5 space-y-1.5">
+            <a href="#overview" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-cyan-400">Overview & Skills</a>
+            <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-cyan-400">R&D Projects (14)</a>
+            <a href="#trajectory" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-cyan-400">Career & Education</a>
+            <a href="#credentials" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-cyan-400">Patents & Publications</a>
+            <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-semibold text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 mt-2">Contact & Resume</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header id="top" class="relative pt-10 pb-16 lg:pt-16 lg:pb-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                
+                <!-- Left Column: Hero Narrative & Telemetry CTAs -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Live Telemetry Status Badge -->
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-cyan-500/30 shadow-inner">
+                        <span class="relative flex h-2.5 w-2.5 status-dot">
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-400"></span>
+                        </span>
+                        <span class="font-mono text-xs text-cyan-300 tracking-wide">M.E. AERONAUTICAL ENGG @ MIT ANNA UNIVERSITY</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
+                        Abbas Mohamed
+                        <span class="block text-2xl sm:text-3xl lg:text-[2.15rem] font-bold mt-3 text-gradient-aero leading-snug">
+                            Aeronautical & Mechanical Engineering | Physics-Informed Digital Twins & CFD
+                        </span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        Bridging computational fluid dynamics, thermo-structural mechanics, and physics-informed deep learning to engineer next-generation aerospace propulsion, electro-hydrodynamic flight control, and autonomous orbital systems.
+                    </p>
+
+                    <!-- Primary Action Row -->
+                    <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                        <a href="#projects" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/40 hover:brightness-110 transition-all">
+                            <i class="fa-solid fa-layer-group"></i> Explore 14 R&D Projects
+                        </a>
+                        <a href="assets/Abbas_Mohamed_Resume.pdf" target="_blank" id="hero-resume-btn" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl font-semibold text-sm bg-white/5 text-white border border-white/15 hover:border-cyan-400/50 hover:bg-white/10 transition-all">
+                            <i class="fa-solid fa-file-arrow-down text-cyan-400"></i> Download Resume PDF
+                        </a>
+                        <button onclick="copyEmailToClipboard()" class="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl font-mono text-xs text-slate-300 bg-slate-900/80 border border-white/10 hover:border-indigo-400/50 hover:text-white transition-all" title="Copy Email Address">
+                            <i class="fa-regular fa-copy text-indigo-400"></i> <span id="copy-email-label">abbaskmta@gmail.com</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive 3D Aerospace Telemetry Canvas -->
+                <div class="lg:col-span-5">
+                    <div class="telemetry-card hud-corner rounded-2xl p-3 relative overflow-hidden">
+                        <!-- Top HUD Telemetry Bar -->
+                        <div class="flex items-center justify-between px-3 py-2 border-b border-white/10 font-mono text-[11px] text-slate-400">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                                <span class="text-cyan-300 font-semibold">SIM_VIEW // AERO-TURBINE & LEO NODE</span>
+                            </div>
+                            <span id="sim-coords" class="text-indigo-300">MACH 2.4 | ALT 400KM</span>
+                        </div>
+
+                        <!-- Interactive Three.js Container -->
+                        <div id="aero-canvas-container" class="w-full h-[320px] sm:h-[360px] relative cursor-grab active:cursor-grabbing rounded-xl overflow-hidden bg-[#060911]">
+                            <!-- Three.js Canvas Injected Here -->
+                            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between pointer-events-none font-mono text-[10px] text-slate-400 bg-slate-950/75 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/10">
+                                <span><i class="fa-solid fa-arrows-rotate text-cyan-400 mr-1"></i> DRAG TO ORBIT MESH</span>
+                                <span id="sim-mode-label" class="text-cyan-300">MODE: TURBINE VORTEX</span>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Simulation Mode Switcher -->
+                        <div class="grid grid-cols-2 gap-2 mt-2.5">
+                            <button onclick="setSimMode('turbine')" id="btn-sim-turbine" class="py-2 px-3 rounded-lg font-mono text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 transition-all">
+                                <i class="fa-solid fa-fan mr-1.5"></i> Turbofan Rotor Mesh
+                            </button>
+                            <button onclick="setSimMode('orbital')" id="btn-sim-orbital" class="py-2 px-3 rounded-lg font-mono text-xs font-semibold bg-white/5 text-slate-400 border border-white/10 hover:text-white transition-all">
+                                <i class="fa-solid fa-satellite mr-1.5"></i> LEO Debris Capture Net
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KEY IMPACT METRICS BAR -->
+            <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="telemetry-card rounded-2xl p-5 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0">
+                        <i class="fa-solid fa-book-journal-whills text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="font-mono text-xs text-cyan-400 uppercase tracking-wider">Publication // 2026</div>
+                        <div class="text-lg font-bold text-white mt-0.5">SAE Int'l Author</div>
+                        <p class="text-xs text-slate-400 mt-1">Peer-reviewed deep learning research paper</p>
+                    </div>
+                </div>
+
+                <div class="telemetry-card rounded-2xl p-5 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400 shrink-0">
+                        <i class="fa-solid fa-certificate text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="font-mono text-xs text-indigo-400 uppercase tracking-wider">Intellectual Property</div>
+                        <div class="text-lg font-bold text-white mt-0.5">Design Patent Holder</div>
+                        <p class="text-xs text-slate-400 mt-1">Self-deploying Space Debris Satellite (2025)</p>
+                    </div>
+                </div>
+
+                <div class="telemetry-card rounded-2xl p-5 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-teal-500/15 border border-teal-500/30 flex items-center justify-center text-teal-400 shrink-0">
+                        <i class="fa-solid fa-wind text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="font-mono text-xs text-teal-400 uppercase tracking-wider">CFD & EHD Control</div>
+                        <div class="text-lg font-bold text-white mt-0.5">290% L/D Retention</div>
+                        <p class="text-xs text-slate-400 mt-1">DBD plasma actuators & Spatio-Temporal GNN</p>
+                    </div>
+                </div>
+
+                <div class="telemetry-card rounded-2xl p-5 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0">
+                        <i class="fa-solid fa-microchip text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="font-mono text-xs text-purple-400 uppercase tracking-wider">Prognostics & Health</div>
+                        <div class="text-lg font-bold text-white mt-0.5">71% RMSE Reduction</div>
+                        <p class="text-xs text-slate-400 mt-1">Physics-informed Digital Twin (63.26 ms edge)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- BENTO-GRID OVERVIEW & CATEGORIZED TECHNICAL SKILLS -->
+    <section id="overview" class="py-16 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="font-mono text-xs text-cyan-400 uppercase tracking-widest">// SYSTEM ARCHITECTURE & CAPABILITIES</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Engineering Profile & Technical Matrix</h2>
+                </div>
+                <p class="text-slate-400 text-sm max-w-md">
+                    Multidisciplinary command across structural CAD/CAE simulation, multiphase CFD, PLM enterprise suites, and physics-informed machine learning.
+                </p>
+            </div>
+
+            <!-- Bento Grid Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Bento Box 1: Executive Engineering Summary (7 cols) -->
+                <div class="lg:col-span-7 telemetry-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-md font-mono text-xs bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">PROFILE_SPEC.01</span>
+                            <span class="font-mono text-xs text-slate-400"><i class="fa-solid fa-location-dot text-cyan-400 mr-1"></i> Pudukkottai / Chennai, IN</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3">Converging High-Fidelity Physics with Edge AI</h3>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
+                            Currently pursuing my <strong class="text-white">Master of Engineering in Aeronautical Engineering</strong> at <span class="text-cyan-300">Madras Institute of Technology (MIT), Anna University</span> following a B.E. in Mechanical Engineering (8.5 CGPA) and industrial physical-functional design experience at <strong class="text-white">Stellantis FCA</strong>.
+                        </p>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            My research centers on solving coupled fluid-thermal-structural problems—from cryogenic liquid hydrogen slosh damping in aviation tanks to real-time aerodynamic surrogate modeling and electro-hydrodynamic UAV flow control.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-6 pt-6 border-t border-white/10">
+                        <div>
+                            <div class="font-mono text-xs text-slate-400">R&D PORTFOLIO</div>
+                            <div class="text-xl font-bold text-white mt-0.5">14 Systems</div>
+                        </div>
+                        <div>
+                            <div class="font-mono text-xs text-slate-400">CORE FOCUS</div>
+                            <div class="text-xl font-bold text-cyan-400 mt-0.5">CFD & AI Twins</div>
+                        </div>
+                        <div class="col-span-2 sm:col-span-1">
+                            <div class="font-mono text-xs text-slate-400">RECOGNITION</div>
+                            <div class="text-xl font-bold text-indigo-400 mt-0.5">MS AI Champion</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bento Box 2: Specialized Industrial Trainings (5 cols) -->
+                <div class="lg:col-span-5 telemetry-card rounded-2xl p-6 sm:p-8">
+                    <div class="flex items-center justify-between mb-5">
+                        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-industry text-indigo-400"></i> Industrial Trainings
+                        </h3>
+                        <span class="font-mono text-xs text-slate-400">4 MODULES</span>
+                    </div>
+                    <div id="trainings-container" class="space-y-3.5">
+                        <!-- Dynamically Populated -->
+                    </div>
+                </div>
+
+                <!-- Bento Box 3: Skill Category 1 - CAD/CAE & CFD (4 cols) -->
+                <div class="lg:col-span-4 telemetry-card rounded-2xl p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                            <i class="fa-solid fa-cube"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white text-base">CAD / CAE & Multiphysics</h4>
+                            <span class="font-mono text-[11px] text-cyan-400">SIMULATION & DESIGN</span>
+                        </div>
+                    </div>
+                    <div id="skills-cad" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- Bento Box 4: Skill Category 2 - AI/ML, Data & Programming (4 cols) -->
+                <div class="lg:col-span-4 telemetry-card rounded-2xl p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white text-base">AI / ML & Scientific Code</h4>
+                            <span class="font-mono text-[11px] text-indigo-400">DIGITAL TWINS & ANALYTICS</span>
+                        </div>
+                    </div>
+                    <div id="skills-ai" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- Bento Box 5: Skill Category 3 - PLM & Leadership (4 cols) -->
+                <div class="lg:col-span-4 telemetry-card rounded-2xl p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-teal-500/15 border border-teal-500/30 flex items-center justify-center text-teal-400">
+                            <i class="fa-solid fa-diagram-project"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white text-base">Enterprise PLM & Leadership</h4>
+                            <span class="font-mono text-[11px] text-teal-400">LIFECYCLE & EXECUTION</span>
+                        </div>
+                    </div>
+                    <div id="skills-plm" class="flex flex-wrap gap-2"></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FILTERABLE RESEARCH & ENGINEERING PROJECTS SHOWCASE -->
+    <section id="projects" class="py-16 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-6">
+                <div>
+                    <span class="font-mono text-xs text-cyan-400 uppercase tracking-widest">// RESEARCH & DEVELOPMENT REPOSITORY</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Engineering & Research Projects</h2>
+                    <p class="text-slate-400 text-sm mt-2">Select any project card to inspect full technical architecture, solvers, and quantitative benchmarks.</p>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex flex-wrap gap-2" id="project-filters">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl font-mono text-xs font-semibold bg-cyan-500 text-slate-950 transition-all">
+                        All Systems (14)
+                    </button>
+                    <button data-filter="aerospace" class="filter-btn px-4 py-2 rounded-xl font-mono text-xs font-semibold bg-white/5 text-slate-300 border border-white/10 hover:border-cyan-400/40 transition-all">
+                        Aerospace & CFD
+                    </button>
+                    <button data-filter="ai" class="filter-btn px-4 py-2 rounded-xl font-mono text-xs font-semibold bg-white/5 text-slate-300 border border-white/10 hover:border-cyan-400/40 transition-all">
+                        AI & Digital Twins
+                    </button>
+                    <button data-filter="hardware" class="filter-btn px-4 py-2 rounded-xl font-mono text-xs font-semibold bg-white/5 text-slate-300 border border-white/10 hover:border-cyan-400/40 transition-all">
+                        Robotics & Hardware
+                    </button>
+                </div>
+            </div>
+
+            <!-- Projects Grid -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Dynamically Rendered Project Cards -->
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE CAREER & ACADEMIC TIMELINE -->
+    <section id="trajectory" class="py-16 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <span class="font-mono text-xs text-cyan-400 uppercase tracking-widest">// CHRONOLOGICAL FLIGHT LOG</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Industrial Experience & Academic Track</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <!-- Left Column: Professional Engineering Experience (7 cols) -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="flex items-center gap-2.5 font-mono text-sm font-semibold text-cyan-300 uppercase tracking-wider mb-2">
+                        <i class="fa-solid fa-briefcase"></i> Industrial Engineering Experience
+                    </div>
+                    <div id="experience-timeline" class="relative pl-6 border-l-2 border-cyan-500/30 space-y-6">
+                        <!-- Dynamically Populated -->
+                    </div>
+                </div>
+
+                <!-- Right Column: Education Track (5 cols) -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="flex items-center gap-2.5 font-mono text-sm font-semibold text-indigo-300 uppercase tracking-wider mb-2">
+                        <i class="fa-solid fa-graduation-cap"></i> Academic Track
+                    </div>
+                    <div id="education-timeline" class="relative pl-6 border-l-2 border-indigo-500/30 space-y-6">
+                        <!-- Dynamically Populated -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CREDENTIALS, PATENTS & NPTEL CERTIFICATIONS -->
+    <section id="credentials" class="py-16 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <span class="font-mono text-xs text-cyan-400 uppercase tracking-widest">// VERIFIED HONORS & ACCREDITATIONS</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Patents, Publications & Certifications</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Key Achievements & Patents (7 cols) -->
+                <div class="lg:col-span-7 telemetry-card rounded-2xl p-6 sm:p-8">
+                    <h3 class="text-lg font-bold text-white mb-5 flex items-center gap-2.5">
+                        <i class="fa-solid fa-trophy text-amber-400"></i> Honors, Patents & Publications
+                    </h3>
+                    <div id="achievements-list" class="space-y-4">
+                        <!-- Dynamically Populated -->
+                    </div>
+                </div>
+
+                <!-- NPTEL Certifications (5 cols) -->
+                <div class="lg:col-span-5 telemetry-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-5 flex items-center gap-2.5">
+                            <i class="fa-solid fa-award text-cyan-400"></i> NPTEL Engineering Certifications
+                        </h3>
+                        <div id="certifications-list" class="space-y-3.5">
+                            <!-- Dynamically Populated -->
+                        </div>
+                    </div>
+
+                    <div class="mt-8 p-4 rounded-xl bg-gradient-to-r from-cyan-500/10 to-indigo-500/10 border border-cyan-500/20">
+                        <div class="font-mono text-xs text-cyan-300 font-semibold">CONTINUOUS R&D STATUS</div>
+                        <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                            Actively publishing and filing structural/computational aerospace innovations while open to R&D fellowships and engineering roles.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT & TELEMETRY FOOTER CTA -->
+    <footer id="contact" class="pt-16 pb-12 border-t border-white/10 bg-[#060911]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="telemetry-card hud-corner rounded-3xl p-8 sm:p-12 relative overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="font-mono text-xs text-cyan-400 uppercase tracking-widest">// INITIATE COMMUNICATION</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Ready to Collaborate on Next-Gen Aerospace & Engineering Systems</h2>
+                        <p class="text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed">
+                            Available for aerospace R&D collaborations, computational simulation roles, digital twin architecture, and graduate research initiatives.
+                        </p>
+                        
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <a href="mailto:abbaskmta@gmail.com" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl font-semibold text-sm bg-cyan-500 text-slate-950 hover:bg-cyan-400 transition-all shadow-lg shadow-cyan-500/20">
+                                <i class="fa-solid fa-paper-plane"></i> Send Direct Email
+                            </a>
+                            <a href="assets/Abbas_Mohamed_Resume.pdf" target="_blank" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl font-semibold text-sm bg-white/5 text-white border border-white/15 hover:border-cyan-400/50 transition-all">
+                                <i class="fa-solid fa-file-pdf text-cyan-400"></i> View Prebuilt Resume PDF
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 space-y-3">
+                        <div class="p-4 rounded-xl bg-slate-900/90 border border-white/10 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-envelope text-cyan-400"></i>
+                                <div>
+                                    <div class="font-mono text-[10px] text-slate-400 uppercase">Email Address</div>
+                                    <div class="text-sm font-medium text-white">abbaskmta@gmail.com</div>
+                                </div>
+                            </div>
+                            <button onclick="copyEmailToClipboard()" class="px-3 py-1.5 rounded-lg font-mono text-xs bg-white/5 hover:bg-cyan-500/20 text-cyan-300 border border-white/10 transition-colors">
+                                Copy
+                            </button>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-900/90 border border-white/10 flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-indigo-400"></i>
+                            <div>
+                                <div class="font-mono text-[10px] text-slate-400 uppercase">Direct Phone</div>
+                                <div class="text-sm font-medium text-white">+91 8870036496</div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-900/90 border border-white/10 flex items-center gap-3">
+                            <i class="fa-solid fa-location-crosshairs text-teal-400"></i>
+                            <div>
+                                <div class="font-mono text-[10px] text-slate-400 uppercase">Base Location</div>
+                                <div class="text-sm font-medium text-white">Pudukkottai, Tamil Nadu, India</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Copyright & Social Links -->
+            <div class="mt-10 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-mono">
+                <div>© 2026 ABBAS MOHAMED // AERONAUTICAL & MECHANICAL ENGINEERING MATRIX</div>
+                <div class="flex items-center gap-4">
+                    <a href="https://linkedin.com" target="_blank" class="text-slate-400 hover:text-cyan-400 transition-colors flex items-center gap-1.5">
+                        <i class="fa-brands fa-linkedin text-base"></i> LinkedIn
+                    </a>
+                    <a href="https://github.com/notimedude" target="_blank" class="text-slate-400 hover:text-cyan-400 transition-colors flex items-center gap-1.5">
+                        <i class="fa-brands fa-github text-base"></i> GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PROJECT DEEP-DIVE TECHNICAL MODAL -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true">
+        <div class="telemetry-card hud-corner rounded-2xl max-w-2xl w-full p-6 sm:p-8 relative bg-[#0c1220] border border-cyan-500/30 shadow-2xl transform transition-all">
+            <button onclick="closeProjectModal()" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span id="modal-category" class="px-2.5 py-1 rounded-md font-mono text-[11px] font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">CATEGORY</span>
+                <span id="modal-metric" class="px-2.5 py-1 rounded-md font-mono text-[11px] font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">BENCHMARK</span>
+            </div>
+
+            <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-white leading-snug pr-8">Project Title</h3>
+
+            <div class="mt-5 space-y-4">
+                <div>
+                    <div class="font-mono text-xs text-slate-400 uppercase tracking-wider mb-1.5">Technical Architecture & Validation</div>
+                    <p id="modal-desc" class="text-slate-200 text-sm sm:text-base leading-relaxed bg-slate-950/60 p-4 rounded-xl border border-white/5">
+                        Description
+                    </p>
+                </div>
+
+                <div>
+                    <div class="font-mono text-xs text-slate-400 uppercase tracking-wider mb-2">Solvers, Frameworks & Tooling</div>
+                    <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                <div id="modal-asset-container"></div>
+                <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl font-mono text-xs font-semibold bg-white/10 hover:bg-white/20 text-white transition-colors ml-auto">
+                    Close Spec Sheet
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (No alert() used) -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="px-4 py-3 rounded-xl bg-slate-900/95 border border-cyan-500/50 text-cyan-300 font-mono text-xs shadow-xl flex items-center gap-2.5 backdrop-blur-md">
+            <i class="fa-solid fa-circle-check text-cyan-400"></i>
+            <span id="toast-message">Copied to clipboard!</span>
+        </div>
+    </div>
+
+    <!-- EMBEDDED PORTFOLIO DATA & APPLICATION LOGIC -->
     <script>
+        // Complete Self-Contained Portfolio Dataset (Zero External Fetch Failures)
+        const PORTFOLIO_DATA = {
+            personal: {
+                name: "Abbas Mohamed",
+                title: "Aeronautical & Mechanical Engineering | Physics-Informed Digital Twins & CFD",
+                email: "abbaskmta@gmail.com",
+                phone: "+91 8870036496",
+                location: "Pudukkottai, Tamil Nadu, India",
+                resumeLink: "assets/Abbas_Mohamed_Resume.pdf",
+                linkedin: "https://linkedin.com",
+                github: "https://github.com/notimedude"
+            },
+            categorizedSkills: {
+                cadCae: [
+                    "AutoCAD 2D", "SolidWorks", "NX Siemens", "Fusion 360",
+                    "Ansys Workbench", "Ansys Fluent", "COMSOL Multiphysics", "Ansys STK", "OpenFOAM"
+                ],
+                aiScientific: [
+                    "Python with Machine Learning", "PyTorch Geometric", "Physics-Informed Neural Networks",
+                    "C Language", "SQL", "Power BI", "Microsoft Excel"
+                ],
+                plmLeadership: [
+                    "Windchill PLM", "Teamcenter", "Rapport Building",
+                    "Stakeholder Management", "Emotional Intelligence", "Resilience", "PowerPoint", "Word"
+                ]
+            },
+            trainings: [
+                { title: "Product Lifecycle Management Windchill", provider: "Sumedhas Tech Solutions", date: "October 2024" },
+                { title: "Data Analytics for Manufacturing", provider: "TVS Training and Services Ltd", date: "March 2024" },
+                { title: "FIP - Fuel Injection Pump", provider: "BOSCH Training Lab", date: "October 2023" },
+                { title: "KTS - Vehicle Diagnosis System", provider: "BOSCH Training Lab", date: "October 2023" }
+            ],
+            education: [
+                {
+                    degree: "Master of Engineering in Aeronautical Engineering",
+                    school: "Madras Institute of Technology, Anna University, Chennai",
+                    timeline: "Sep 2025 – Jun 2027",
+                    metrics: "Current Progress — CGPA: 7.7",
+                    highlight: true
+                },
+                {
+                    degree: "Bachelor of Engineering in Mechanical Engineering",
+                    school: "Rajalakshmi Engineering College, Anna University, Chennai",
+                    timeline: "Oct 2021 – Apr 2025",
+                    metrics: "Completed — CGPA: 8.5",
+                    highlight: false
+                },
+                {
+                    degree: "Higher Secondary & Secondary Schooling (HSC & SSLC)",
+                    school: "International Indian School, Al - Jubail (KSA)",
+                    timeline: "Graduated 2021",
+                    metrics: "HSC: 88.20% | SSLC: 78.40%",
+                    highlight: false
+                }
+            ],
+            experience: [
+                {
+                    role: "Physical Functional Design & Integration – Engineering Trainee",
+                    company: "STELLANTIS FCA Engineering India Private Limited",
+                    timeline: "August 2024 – January 2025",
+                    location: "Thoraipakkam, Chennai",
+                    points: [
+                        "Assisted in designing and validating physical components within vehicle systems, gaining hands-on experience with CAD modeling and simulation studies.",
+                        "Collaborated with cross-functional teams to understand the integration of mechanical, electrical, and software systems.",
+                        "Developed knowledge of automotive design standards, manufacturing feasibility, and quality requirements."
+                    ]
+                },
+                {
+                    role: "Lignite Handling System – Internship Trainee",
+                    company: "NLC India Limited, Thermal Power Station II Expansion",
+                    timeline: "June 2023",
+                    location: "Neyveli, Tamil Nadu",
+                    points: [
+                        "Completed training on lignite extraction, crushing, transportation, and storage, gaining hands-on exposure to material-handling systems like conveyors, crushers, stackers, and reclaimers.",
+                        "Observed industrial PLC/SCADA-driven automation layouts and learned plant safety protocols and environmental compliance."
+                    ]
+                },
+                {
+                    role: "Refrigeration & Air Conditioning – Intern",
+                    company: "Spark Technical Services",
+                    timeline: "January 2023",
+                    location: "Tambaram Sanatorium, Chennai",
+                    points: [
+                        "Gained theoretical proficiency in vapour-compression cycles and HVAC design via core components analysis.",
+                        "Applied thermodynamics and gas-law principles to model/optimize refrigeration configurations and conducted systematic virtual troubleshooting of industrial AC units."
+                    ]
+                }
+            ],
+            projects: [
+                {
+                    title: "Project N.E.S.A: Spatio-Temporal GNN & EHD Plasma Flight Control",
+                    category: "aerospace",
+                    categoryLabel: "Aerospace & CFD",
+                    metric: "+290% L/D Retention",
+                    tags: ["PyTorch Geometric", "OpenFOAM", "ANSYS CFD", "DBD Plasma", "UAV Flight Control"],
+                    desc: "Served as R&D Lead developing a cyber-physical UAV flight control system pairing a PyTorch Geometric dual-headed Spatio-Temporal Graph Neural Network (50 nodes X 6 features) with high-voltage solid-state DBD plasma actuators. Validated via OpenFOAM and ANSYS CFD sweeps that active electro-fluidic momentum injection yields a 290% retention gain in aerodynamic lift-to-drag (L/D) efficiency across boundaries at 25–40 m/s.",
+                    assetLink: ""
+                },
+                {
+                    title: "Thermodynamic Baffles for Aviation Liquid Hydrogen Tanks",
+                    category: "aerospace",
+                    categoryLabel: "Aerospace & CFD",
+                    metric: "-75% Slosh Impact Force",
+                    tags: ["ANSYS Fluent", "VOF Multiphase", "Lee Phase Change", "1-Way FSI", "Cryogenic LH2"],
+                    desc: "Engineered an internal G-10 CR fiberglass epoxy composite Thermal Dam to decouple mechanical slosh suppression from conductive heat transfer. Developed a 2D Volume of Fluid (VOF) multiphase model with Lee Phase Change mechanics in ANSYS Fluent to simulate take-off kinematics. Layout optimized to reduce transient impact forces by 75% and verified via 1-Way Fluid-Structure Interaction.",
+                    assetLink: ""
+                },
+                {
+                    title: "Hybrid Digital Twin for Aero-Engine Bearing Prognostics",
+                    category: "ai",
+                    categoryLabel: "AI & Digital Twins",
+                    metric: "-71% RMSE | 63.26 ms Edge",
+                    tags: ["Stacked LSTM", "Paris-Erdogan Law", "Monte Carlo", "NASA IMS", "Transfer Learning"],
+                    desc: "Designed a deep-fusion Hybrid Digital Twin using a Stacked LSTM trained on a dual-path unified loss function embedding the Paris-Erdogan Law to reduce RMSE by 71%. Generated 200,000+ synthetic profiles via Monte Carlo simulation, validated framework via Transfer Learning on NASA IMS dataset, and optimized for an edge latency of 63.26 ms.",
+                    assetLink: ""
+                },
+                {
+                    title: "Multi-Agent Aerodynamic Digital Twin & Physics-Informed Deep Learning",
+                    category: "ai",
+                    categoryLabel: "AI & Digital Twins",
+                    metric: "Real-Time Airfoil Inversion",
+                    tags: ["PyTorch MLP", "Genetic Algorithm", "XFOIL", "Hicks-Henne", "Savitzky-Golay"],
+                    desc: "Built an automated aerodynamic optimization pipeline in Python using a Genetic Algorithm and XFOIL viscous solver loop to parameterize an NREL S809 airfoil via Hicks-Henne shape functions. Trained a deep PyTorch MLP to achieve real-time geometric inversion, integrating Savitzky-Golay filtering for numerical stability.",
+                    assetLink: ""
+                },
+                {
+                    title: "Aero-Scribe: Multi-Modal AI Agent for Optimized Aircraft Maintenance",
+                    category: "ai",
+                    categoryLabel: "AI & Digital Twins",
+                    metric: "MRO RAG Pipeline",
+                    tags: ["Multi-Modal LLMs", "RAG Architecture", "Aircraft MRO", "GitHub Pipelines"],
+                    desc: "Architected a multi-modal, multi-agent AI system utilizing advanced Large Language Models integrated with Retrieval-Augmented Generation (RAG) to seamlessly parse and extract actionable insights from high-volume technical documentation and MRO logs. Implemented version control pipelines via GitHub.",
+                    assetLink: ""
+                },
+                {
+                    title: "Compact, Self-Deploying Satellite for Space Debris Collection",
+                    category: "aerospace",
+                    categoryLabel: "Aerospace & CFD",
+                    metric: "Indian Design Patent (2025)",
+                    tags: ["LEO Orbital Mechanics", "Aerogel Capture Net", "Autonomous Guidance", "Space Debris"],
+                    desc: "Developed a compact, self-deploying satellite architecture for space debris collection using a motorized Aerogel net and autonomous guidance. Integrated microcontrollers, sensors, and mechanical blades to capture debris in LEO, optimized for structural reusability and safe Earth re-entry.",
+                    assetLink: ""
+                },
+                {
+                    title: "Design and Development of All-Terrain Vehicle BAJA SAEINDIA",
+                    category: "hardware",
+                    categoryLabel: "Robotics & Hardware",
+                    metric: "H-BAJA Hydrogen ATV",
+                    tags: ["Hydrogen Powertrain", "Vehicle Dynamics", "Chassis FEA", "SAEINDIA"],
+                    desc: "Collaborated in the design, simulation, fabrication, and testing of a hydrogen-compatible All-Terrain Vehicle (ATV) for the BAJA SAEINDIA H-BAJA competition. Optimized global mechanical, electrical, and thermal architectures for real-world dynamic event tracking.",
+                    assetLink: ""
+                },
+                {
+                    title: "Multi-metal 3D Printing for Complex Components",
+                    category: "hardware",
+                    categoryLabel: "Robotics & Hardware",
+                    metric: "Al-6061 / Cu / SS-316L",
+                    tags: ["Additive Manufacturing", "Laser Fusion", "Thermal Monitoring", "Metallurgy"],
+                    desc: "Developed a multi-metal 3D printing system capable of sequential and parallel deposition of Aluminum 6061, Copper C11000, and AISI 316L Stainless Steel using laser fusion. Integrated thermal monitoring arrays and nickel transition lines to block thermal shock boundaries.",
+                    assetLink: ""
+                },
+                {
+                    title: "Swachh Smart: Smart Highway Amenities Database (NHAI Project)",
+                    category: "ai",
+                    categoryLabel: "AI & Digital Twins",
+                    metric: "National Highway IoT",
+                    tags: ["Python", "MariaDB", "IoT Telemetry", "Automated Fault Detection"],
+                    desc: "Conceptualized and built a centralized facility management database layer for the National Highways Authority of India (NHAI) using a Python backend and MariaDB. Engineered ingestion pipelines processing live IoT sensor inputs to deliver automated fault detection dashboards.",
+                    assetLink: ""
+                },
+                {
+                    title: "Safe Journeys AI: The Walker App",
+                    category: "ai",
+                    categoryLabel: "AI & Digital Twins",
+                    metric: "Predictive Route Safety",
+                    tags: ["Predictive Modeling", "Geospatial Analytics", "Anomaly Detection"],
+                    desc: "Designed an AI-powered personal safety network and mobile application transit tracker for students. Engineered predictive models for dynamic route safety scoring and real-time location mapping alongside custom path anomaly detection triggers.",
+                    assetLink: ""
+                },
+                {
+                    title: "Development of Portable Water Sterilization Unit",
+                    category: "hardware",
+                    categoryLabel: "Robotics & Hardware",
+                    metric: "Zero-Electricity Thermal",
+                    tags: ["SolidWorks", "CNC Fabrication", "Friction Thermodynamics", "Filtration"],
+                    desc: "Designed and fabricated a zero-electricity, portable water sterilization system using friction-generated heat for emergency zones. Integrated multi-stage filtration loops with a copper cylinder friction mechanism drafted inside SolidWorks and verified via CNC physical fabrication.",
+                    assetLink: ""
+                },
+                {
+                    title: "Determining Porosity of Rubber Products",
+                    category: "hardware",
+                    categoryLabel: "Robotics & Hardware",
+                    metric: "Ultrasonic C-Scan NDT",
+                    tags: ["Non-Destructive Testing", "Ultrasonic Sensors", "Time-of-Flight", "C-Scan"],
+                    desc: "Developed a non-destructive testing method using ultrasonic sensors to detect internal manufacturing porosity inside rubber tires. System generated detailed C-scan visualizations from time-of-flight sensor data to completely replace traditional invasive testing methods.",
+                    assetLink: ""
+                },
+                {
+                    title: "Advanced Pothole Detection and Mitigation System",
+                    category: "hardware",
+                    categoryLabel: "Robotics & Hardware",
+                    metric: "30–40m Forward LiDAR Alert",
+                    tags: ["LiDAR Arrays", "Ultrasonic Sensors", "3D Mapping", "Google Maps API"],
+                    desc: "Designed a real-time tracking network utilizing LiDAR arrays, ultrasonic sensors, and 3D mapping integrated with Google Maps API to provide forward alerts to transit operators 30-40 meters in advance.",
+                    assetLink: ""
+                },
+                {
+                    title: "Advanced Storage Unit for Tomatoes",
+                    category: "hardware",
+                    categoryLabel: "Robotics & Hardware",
+                    metric: "UV-C & Ethylene Control",
+                    tags: ["IoT Thermal Control", "UV-C Sterilization", "Ethylene Filtration"],
+                    desc: "Designed an IoT-enabled, thermally controlled storage box using UV-C sterilization arrays, smart automated ethylene management filters, and activated charcoal systems to drastically extend agricultural transport life spans.",
+                    assetLink: ""
+                }
+            ],
+            achievements: [
+                {
+                    badge: "SAE INT'L JOURNAL // 2026",
+                    text: "Authored and published peer-reviewed deep learning research paper in the SAE International Research Journal (2026)."
+                },
+                {
+                    badge: "DESIGN PATENT // 2025",
+                    text: "Awarded formal structural design patent for a novel, self-deploying Space Debris Collection Satellite configuration (2025)."
+                },
+                {
+                    badge: "MICROSOFT AI-ODYSSEY",
+                    text: "Crowned regional Microsoft AI-Odyssey Champion for optimized cloud AI model distribution in Bangalore."
+                },
+                {
+                    badge: "ICT ACADEMY FINALIST",
+                    text: "Selected as top regional finalist in the ICT Academy Youth Talk platform for technical presentation excellence."
+                }
+            ],
+            certifications: [
+                { title: "Joining Technologies for Metals", date: "Oct 2024", issuer: "NPTEL" },
+                { title: "Social Innovation and Industry 4.0", date: "Oct 2023", issuer: "NPTEL" },
+                { title: "Product Design and Manufacturing", date: "Apr 2023", issuer: "NPTEL" }
+            ]
+        };
+
+        // Render Dynamic Sections on Load
         document.addEventListener("DOMContentLoaded", () => {
-            fetch('portfolio-data.json')
-                .then(response => {
-                    if (!response.ok) throw new Error("Failed to load JSON data configuration file.");
-                    return response.json();
-                })
-                .then(data => buildInterface(data))
-                .catch(err => {
-                    document.getElementById('loading-state').innerText = "Initialization Error: " + err.message;
-                });
+            renderSkills();
+            renderTrainings();
+            renderProjects("all");
+            renderTimeline();
+            renderCredentials();
+            setupProjectFilters();
+            setupMobileMenu();
+            initAeroThreeJS();
         });
 
-        function buildInterface(data) {
-            // Bind Headings
-            document.getElementById('user-name').innerText = data.personal.name;
-            document.getElementById('user-comms').innerText = data.personal.title;
-
-            // Identity Frame
-            let contactHTML = `
-                <div class="info-node">✉️ ${data.personal.email}</div>
-                <div class="info-node">📞 ${data.personal.phone}</div>
-                <div class="info-node">📍 ${data.personal.location}</div>
+        function renderSkills() {
+            const createPill = (skill, colorClass) => `
+                <span class="px-3 py-1.5 rounded-lg font-mono text-xs font-medium bg-slate-900/90 ${colorClass} border border-white/10 hover:border-cyan-400/50 transition-colors">
+                    ${skill}
+                </span>
             `;
-            if(data.personal.resumeLink) {
-                contactHTML += `<a href="${data.personal.resumeLink}" target="_blank" class="info-node" style="background: rgba(99,102,241,0.1); border-color: rgba(99,102,241,0.3); font-weight:600; text-align:center; color: var(--pastel-blue);">📄 View Prebuilt Resume PDF</a>`;
+            document.getElementById("skills-cad").innerHTML = PORTFOLIO_DATA.categorizedSkills.cadCae
+                .map(s => createPill(s, "text-cyan-200")).join("");
+            document.getElementById("skills-ai").innerHTML = PORTFOLIO_DATA.categorizedSkills.aiScientific
+                .map(s => createPill(s, "text-indigo-200")).join("");
+            document.getElementById("skills-plm").innerHTML = PORTFOLIO_DATA.categorizedSkills.plmLeadership
+                .map(s => createPill(s, "text-teal-200")).join("");
+        }
+
+        function renderTrainings() {
+            document.getElementById("trainings-container").innerHTML = PORTFOLIO_DATA.trainings.map(t => `
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-white/5 hover:border-indigo-400/30 transition-colors">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="font-semibold text-sm text-white">${t.title}</div>
+                        <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300 shrink-0">${t.date}</span>
+                    </div>
+                    <div class="text-xs text-slate-400 mt-1">${t.provider}</div>
+                </div>
+            `).join("");
+        }
+
+        function renderProjects(filterCategory) {
+            const filtered = filterCategory === "all"
+                ? PORTFOLIO_DATA.projects
+                : PORTFOLIO_DATA.projects.filter(p => p.category === filterCategory);
+
+            const grid = document.getElementById("projects-grid");
+            grid.innerHTML = filtered.map((proj) => {
+                // Find true index in master array for modal lookup
+                const masterIdx = PORTFOLIO_DATA.projects.findIndex(item => item.title === proj.title);
+                
+                let badgeColor = "bg-cyan-500/15 text-cyan-300 border-cyan-500/30";
+                if (proj.category === "ai") badgeColor = "bg-indigo-500/15 text-indigo-300 border-indigo-500/30";
+                if (proj.category === "hardware") badgeColor = "bg-teal-500/15 text-teal-300 border-teal-500/30";
+
+                return `
+                    <article onclick="openProjectModal(${masterIdx})" class="telemetry-card rounded-2xl p-6 flex flex-col justify-between cursor-pointer group">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3.5">
+                                <span class="px-2.5 py-1 rounded-md font-mono text-[10px] font-semibold border ${badgeColor}">
+                                    ${proj.categoryLabel}
+                                </span>
+                                <span class="font-mono text-[11px] font-semibold text-slate-300 bg-white/5 px-2.5 py-1 rounded-md">
+                                    ${proj.metric}
+                                </span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white group-hover:text-cyan-300 transition-colors leading-snug mb-2.5">
+                                ${proj.title}
+                            </h3>
+                            <p class="text-slate-400 text-sm leading-relaxed line-clamp-3">
+                                ${proj.desc}
+                            </p>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-white/10">
+                            <div class="flex flex-wrap gap-1.5 mb-3">
+                                ${proj.tags.slice(0, 3).map(tag => `
+                                    <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-white/5">${tag}</span>
+                                `).join("")}
+                                ${proj.tags.length > 3 ? `<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-slate-900 text-slate-400">+${proj.tags.length - 3}</span>` : ""}
+                            </div>
+                            <div class="flex items-center justify-between text-xs font-mono text-cyan-400 group-hover:translate-x-1 transition-transform">
+                                <span>INSPECT TECHNICAL SPEC</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function setupProjectFilters() {
+            const buttons = document.querySelectorAll(".filter-btn");
+            buttons.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    buttons.forEach(b => {
+                        b.classList.remove("bg-cyan-500", "text-slate-950");
+                        b.classList.add("bg-white/5", "text-slate-300", "border", "border-white/10");
+                    });
+                    btn.classList.remove("bg-white/5", "text-slate-300", "border", "border-white/10");
+                    btn.classList.add("bg-cyan-500", "text-slate-950");
+                    
+                    renderProjects(btn.getAttribute("data-filter"));
+                });
+            });
+        }
+
+        function renderTimeline() {
+            // Experience Timeline
+            document.getElementById("experience-timeline").innerHTML = PORTFOLIO_DATA.experience.map(exp => `
+                <div class="relative telemetry-card rounded-2xl p-6">
+                    <span class="absolute -left-[33px] top-6 w-4 h-4 rounded-full bg-[#090d16] border-2 border-cyan-400"></span>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                        <span class="font-mono text-xs font-semibold text-cyan-400">${exp.timeline}</span>
+                        <span class="font-mono text-xs text-slate-400"><i class="fa-solid fa-location-dot mr-1"></i>${exp.location}</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-white">${exp.role}</h4>
+                    <div class="text-sm font-semibold text-indigo-300 mt-0.5 mb-3">${exp.company}</div>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        ${exp.points.map(pt => `
+                            <li class="flex items-start gap-2.5 leading-relaxed">
+                                <span class="text-cyan-400 mt-1 text-xs"><i class="fa-solid fa-angle-right"></i></span>
+                                <span>${pt}</span>
+                            </li>
+                        `).join("")}
+                    </ul>
+                </div>
+            `).join("");
+
+            // Education Timeline
+            document.getElementById("education-timeline").innerHTML = PORTFOLIO_DATA.education.map(edu => `
+                <div class="relative telemetry-card rounded-2xl p-6 ${edu.highlight ? 'border-indigo-500/40' : ''}">
+                    <span class="absolute -left-[33px] top-6 w-4 h-4 rounded-full bg-[#090d16] border-2 ${edu.highlight ? 'border-cyan-400' : 'border-indigo-400'}"></span>
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <span class="font-mono text-xs font-semibold text-indigo-300">${edu.timeline}</span>
+                        ${edu.highlight ? `<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">ACTIVE TRACK</span>` : ''}
+                    </div>
+                    <h4 class="text-base sm:text-lg font-bold text-white leading-snug">${edu.degree}</h4>
+                    <div class="text-sm text-slate-300 mt-1">${edu.school}</div>
+                    <div class="mt-3 inline-block px-3 py-1 rounded-lg font-mono text-xs font-semibold bg-white/5 text-cyan-300 border border-white/10">
+                        ${edu.metrics}
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function renderCredentials() {
+            document.getElementById("achievements-list").innerHTML = PORTFOLIO_DATA.achievements.map(ach => `
+                <div class="p-4 rounded-xl bg-slate-900/80 border border-white/5 hover:border-amber-400/30 transition-colors">
+                    <span class="font-mono text-[10px] font-bold tracking-wider px-2.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                        ${ach.badge}
+                    </span>
+                    <p class="text-sm text-slate-200 mt-2 leading-relaxed">${ach.text}</p>
+                </div>
+            `).join("");
+
+            document.getElementById("certifications-list").innerHTML = PORTFOLIO_DATA.certifications.map(cert => `
+                <div class="p-4 rounded-xl bg-slate-900/80 border border-white/5 flex items-center justify-between gap-3">
+                    <div>
+                        <div class="text-sm font-semibold text-white">${cert.title}</div>
+                        <div class="font-mono text-[11px] text-slate-400 mt-0.5">${cert.issuer} Verified Certification</div>
+                    </div>
+                    <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-500/25 shrink-0">
+                        ${cert.date}
+                    </span>
+                </div>
+            `).join("");
+        }
+
+        // Modal Logic
+        function openProjectModal(index) {
+            const proj = PORTFOLIO_DATA.projects[index];
+            if (!proj) return;
+
+            document.getElementById("modal-category").innerText = proj.categoryLabel;
+            document.getElementById("modal-metric").innerText = proj.metric;
+            document.getElementById("modal-title").innerText = proj.title;
+            document.getElementById("modal-desc").innerText = proj.desc;
+
+            document.getElementById("modal-tags").innerHTML = proj.tags.map(tag => `
+                <span class="px-3 py-1 rounded-lg font-mono text-xs bg-cyan-500/10 text-cyan-200 border border-cyan-500/25">${tag}</span>
+            `).join("");
+
+            const assetContainer = document.getElementById("modal-asset-container");
+            if (proj.assetLink) {
+                assetContainer.innerHTML = `
+                    <a href="${proj.assetLink}" target="_blank" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs font-semibold bg-cyan-500 text-slate-950 hover:bg-cyan-400 transition-colors">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> View Technical Documentation
+                    </a>
+                `;
+            } else {
+                assetContainer.innerHTML = `
+                    <span class="font-mono text-xs text-slate-400"><i class="fa-solid fa-shield-halved text-cyan-400 mr-1.5"></i> Research Archive Verified</span>
+                `;
             }
-            document.getElementById('contact-panel').innerHTML = contactHTML;
 
-            // Skills Frame
-            document.getElementById('skills-panel').innerHTML = data.skills.map(skill => `<span class="clean-tag">${skill}</span>`).join('');
+            const modal = document.getElementById("project-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        }
 
-            // Trainings Frame
-            document.getElementById('trainings-panel').innerHTML = data.trainings.map(t => `
-                <div style="margin-bottom: 0.8rem;"><strong>• ${t.title}</strong><br><span style="color:#64748b; font-size:0.85rem;">${t.provider} (${t.date})</span></div>
-            `).join('');
+        function closeProjectModal() {
+            const modal = document.getElementById("project-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.body.style.overflow = "";
+        }
 
-            // Achievements Frame
-            document.getElementById('achievements-panel').innerHTML = data.achievements.map(a => `<div style="margin-bottom:0.6rem;">• ${a}</div>`).join('');
+        // Close modal on backdrop click or Escape key
+        document.getElementById("project-modal").addEventListener("click", (e) => {
+            if (e.target.id === "project-modal") closeProjectModal();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") closeProjectModal();
+        });
 
-            // Certifications Frame
-            document.getElementById('certifications-panel').innerHTML = data.certifications.map(c => `<div style="margin-bottom:0.5rem;">• ${c}</div>`).join('');
+        // Mobile Menu Toggle
+        function setupMobileMenu() {
+            const btn = document.getElementById("mobile-menu-btn");
+            const menu = document.getElementById("mobile-menu");
+            btn.addEventListener("click", () => {
+                menu.classList.toggle("hidden");
+            });
+            document.querySelectorAll(".mobile-nav-link").forEach(link => {
+                link.addEventListener("click", () => menu.classList.add("hidden"));
+            });
+        }
 
-            // Education Frame
-            document.getElementById('education-panel').innerHTML = data.education.map(e => `
-                <div class="timeline-box">
-                    <h4>${e.degree}</h4>
-                    <h5>${e.school}</h5>
-                    <p>${e.timeline} | ${e.metrics}</p>
-                </div>
-            `).join('');
+        // Safe Clipboard Copy + Toast Notification
+        function copyEmailToClipboard() {
+            const email = PORTFOLIO_DATA.personal.email;
+            const tempInput = document.createElement("input");
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand("copy");
+                showToast("Copied email: " + email);
+            } catch (err) {
+                showToast("Email: " + email);
+            }
+            document.body.removeChild(tempInput);
+        }
 
-            // Experience Frame
-            document.getElementById('experience-panel').innerHTML = data.experience.map(exp => `
-                <div class="timeline-box">
-                    <h4>${exp.role}</h4>
-                    <h5>${exp.company}</h5>
-                    <h5>${exp.timeline} | ${exp.location}</h5>
-                    <ul>${exp.points.map(pt => `<li>${pt}</li>`).join('')}</ul>
-                </div>
-            `).join('');
+        function showToast(message) {
+            const toast = document.getElementById("toast-notification");
+            document.getElementById("toast-message").innerText = message;
+            toast.classList.remove("translate-y-20", "opacity-0");
+            setTimeout(() => {
+                toast.classList.add("translate-y-20", "opacity-0");
+            }, 2800);
+        }
 
-            // Complex Projects Framework Engine 
-            document.getElementById('projects-panel').innerHTML = data.projects.map(proj => `
-                <div class="project-card">
-                    <h4>${proj.title.toUpperCase()}</h4>
-                    <p>${proj.desc}</p>
-                    ${proj.assetLink ? `<a href="${proj.assetLink}" target="_blank" class="asset-btn">🔗 View Project Documentation Asset</a>` : ''}
-                </div>
-            `).join('');
+        // ==========================================
+        // THREE.JS INTERACTIVE AEROSPACE SIMULATION
+        // ==========================================
+        let scene, camera, renderer, turbineGroup, orbitalGroup, particleSystem;
+        let currentSimMode = "turbine";
+        let isDragging = false;
+        let prevMouse = { x: 0, y: 0 };
+        let targetRotation = { x: 0.25, y: 0.4 };
 
-            // Flip Visibility states
-            document.getElementById('loading-state').style.display = 'none';
-            document.getElementById('portfolio-dashboard').style.display = 'block';
+        function initAeroThreeJS() {
+            const container = document.getElementById("aero-canvas-container");
+            if (!container || typeof THREE === "undefined") return;
+
+            scene = new THREE.Scene();
+
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+            camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+            camera.position.z = 7.5;
+
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(width, height);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.insertBefore(renderer.domElement, container.firstChild);
+
+            // Materials
+            const cyanWireMat = new THREE.MeshBasicMaterial({
+                color: 0x06b6d4,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.45
+            });
+            const indigoWireMat = new THREE.MeshBasicMaterial({
+                color: 0x6366f1,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.55
+            });
+            const coreMat = new THREE.MeshBasicMaterial({
+                color: 0x22d3ee,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.85
+            });
+
+            // 1. TURBOFAN / AERODYNAMIC VORTEX ASSEMBLY
+            turbineGroup = new THREE.Group();
+
+            // Outer Nacelle Shroud
+            const shroudGeo = new THREE.CylinderGeometry(2.1, 1.85, 3.2, 28, 4, true);
+            shroudGeo.rotateZ(Math.PI / 2);
+            const shroudMesh = new THREE.Mesh(shroudGeo, cyanWireMat);
+            turbineGroup.add(shroudMesh);
+
+            // Inner Compressor Cone
+            const coneGeo = new THREE.ConeGeometry(0.75, 2.2, 20, 3);
+            coneGeo.rotateZ(-Math.PI / 2);
+            const coneMesh = new THREE.Mesh(coneGeo, coreMat);
+            coneMesh.position.x = 0.3;
+            turbineGroup.add(coneMesh);
+
+            // Swept Rotor Blades
+            const bladeGroup = new THREE.Group();
+            const numBlades = 16;
+            for (let i = 0; i < numBlades; i++) {
+                const angle = (i / numBlades) * Math.PI * 2;
+                const bladeGeo = new THREE.BoxGeometry(0.08, 1.45, 0.32);
+                const blade = new THREE.Mesh(bladeGeo, indigoWireMat);
+                blade.position.y = Math.cos(angle) * 1.15;
+                blade.position.z = Math.sin(angle) * 1.15;
+                blade.rotation.x = angle;
+                blade.rotation.y = 0.45;
+                bladeGroup.add(blade);
+            }
+            turbineGroup.add(bladeGroup);
+            turbineGroup.userData.blades = bladeGroup;
+
+            // 2. LEO ORBITAL DEBRIS CAPTURE SATELLITE ASSEMBLY
+            orbitalGroup = new THREE.Group();
+            orbitalGroup.visible = false;
+
+            // Satellite Bus Core
+            const satBusGeo = new THREE.BoxGeometry(1.1, 1.1, 1.4);
+            const satBus = new THREE.Mesh(satBusGeo, coreMat);
+            orbitalGroup.add(satBus);
+
+            // Solar Arrays
+            const panelGeo = new THREE.BoxGeometry(3.8, 0.04, 0.75);
+            const solarPanels = new THREE.Mesh(panelGeo, indigoWireMat);
+            orbitalGroup.add(solarPanels);
+
+            // Deployable Geodesic Aerogel Capture Net
+            const netGeo = new THREE.IcosahedronGeometry(2.2, 2);
+            const netMesh = new THREE.Mesh(netGeo, cyanWireMat);
+            orbitalGroup.add(netMesh);
+            orbitalGroup.userData.net = netMesh;
+
+            scene.add(turbineGroup);
+            scene.add(orbitalGroup);
+
+            // 3. STREAMLINE / ORBITAL TELEMETRY PARTICLES
+            const particleCount = 160;
+            const pGeo = new THREE.BufferGeometry();
+            const pPositions = new Float32Array(particleCount * 3);
+            for (let i = 0; i < particleCount; i++) {
+                pPositions[i * 3] = (Math.random() - 0.5) * 12;
+                pPositions[i * 3 + 1] = (Math.random() - 0.5) * 6;
+                pPositions[i * 3 + 2] = (Math.random() - 0.5) * 6;
+            }
+            pGeo.setAttribute("position", new THREE.BufferAttribute(pPositions, 3));
+            const pMat = new THREE.PointsMaterial({
+                color: 0x38bdf8,
+                size: 0.06,
+                transparent: true,
+                opacity: 0.75
+            });
+            particleSystem = new THREE.Points(pGeo, pMat);
+            scene.add(particleSystem);
+
+            // Mouse & Touch Orbit Interaction
+            const startDrag = (x, y) => {
+                isDragging = true;
+                prevMouse = { x, y };
+            };
+            const moveDrag = (x, y) => {
+                if (!isDragging) return;
+                const dx = x - prevMouse.x;
+                const dy = y - prevMouse.y;
+                targetRotation.y += dx * 0.008;
+                targetRotation.x += dy * 0.008;
+                prevMouse = { x, y };
+            };
+            const endDrag = () => { isDragging = false; };
+
+            container.addEventListener("mousedown", e => startDrag(e.clientX, e.clientY));
+            window.addEventListener("mousemove", e => moveDrag(e.clientX, e.clientY));
+            window.addEventListener("mouseup", endDrag);
+
+            container.addEventListener("touchstart", e => {
+                if (e.touches.length > 0) startDrag(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            container.addEventListener("touchmove", e => {
+                if (e.touches.length > 0) moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            container.addEventListener("touchend", endDrag);
+
+            // Responsive Canvas Resize
+            window.addEventListener("resize", () => {
+                if (!container) return;
+                const w = container.clientWidth;
+                const h = container.clientHeight;
+                camera.aspect = w / h;
+                camera.updateProjectionMatrix();
+                renderer.setSize(w, h);
+            });
+
+            animateAeroScene();
+        }
+
+        function setSimMode(mode) {
+            currentSimMode = mode;
+            const btnTurbine = document.getElementById("btn-sim-turbine");
+            const btnOrbital = document.getElementById("btn-sim-orbital");
+            const coords = document.getElementById("sim-coords");
+            const modeLabel = document.getElementById("sim-mode-label");
+
+            if (mode === "turbine") {
+                turbineGroup.visible = true;
+                orbitalGroup.visible = false;
+                coords.innerText = "MACH 2.4 | CFD MESH";
+                modeLabel.innerText = "MODE: TURBINE VORTEX";
+
+                btnTurbine.className = "py-2 px-3 rounded-lg font-mono text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 transition-all";
+                btnOrbital.className = "py-2 px-3 rounded-lg font-mono text-xs font-semibold bg-white/5 text-slate-400 border border-white/10 hover:text-white transition-all";
+            } else {
+                turbineGroup.visible = false;
+                orbitalGroup.visible = true;
+                coords.innerText = "LEO 400KM | AEROGEL NET";
+                modeLabel.innerText = "MODE: DEBRIS CAPTURE";
+
+                btnOrbital.className = "py-2 px-3 rounded-lg font-mono text-xs font-semibold bg-indigo-500/25 text-indigo-300 border border-indigo-500/50 transition-all";
+                btnTurbine.className = "py-2 px-3 rounded-lg font-mono text-xs font-semibold bg-white/5 text-slate-400 border border-white/10 hover:text-white transition-all";
+            }
+        }
+
+        function animateAeroScene() {
+            requestAnimationFrame(animateAeroScene);
+
+            if (!isDragging) {
+                targetRotation.y += 0.004;
+            }
+
+            // Smooth Damping
+            turbineGroup.rotation.x += (targetRotation.x - turbineGroup.rotation.x) * 0.08;
+            turbineGroup.rotation.y += (targetRotation.y - turbineGroup.rotation.y) * 0.08;
+            orbitalGroup.rotation.x = turbineGroup.rotation.x;
+            orbitalGroup.rotation.y = turbineGroup.rotation.y;
+
+            // Spin Turbofan Blades
+            if (turbineGroup.userData.blades) {
+                turbineGroup.userData.blades.rotation.x += 0.06;
+            }
+
+            // Pulse Orbital Capture Net
+            if (orbitalGroup.userData.net) {
+                const scalePulse = 1 + Math.sin(Date.now() * 0.0025) * 0.04;
+                orbitalGroup.userData.net.scale.set(scalePulse, scalePulse, scalePulse);
+            }
+
+            // Streamline Airflow Particles
+            const positions = particleSystem.geometry.attributes.position.array;
+            for (let i = 0; i < positions.length; i += 3) {
+                positions[i] -= currentSimMode === "turbine" ? 0.08 : 0.025;
+                if (positions[i] < -6) positions[i] = 6;
+            }
+            particleSystem.geometry.attributes.position.needsUpdate = true;
+
+            renderer.render(scene, camera);
         }
     </script>
 </body>
